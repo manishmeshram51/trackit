@@ -31,6 +31,7 @@ SECRET_KEY = 'django-insecure-ob42mz-5v%uo42-so!9y8607zrz1n*k5&4x%q07ob0&5z%@v#4
 DEBUG = True
 
 ALLOWED_HOSTS = []
+APPEND_SLASH = False
 
 
 # Application definition
@@ -42,6 +43,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.postgres',
+    'rest_framework',
     'tasks',
     'users'
 ]

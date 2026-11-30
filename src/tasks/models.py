@@ -2,6 +2,8 @@ import uuid
 from django.conf import settings
 from django.db import models, transaction
 from django.db.models import Q
+from django.contrib.postgres.indexes import GinIndex
+from django.contrib.postgres.search import SearchVector
 
 from .choices import ProjectRole, TaskPriority, TaskStatus
 
@@ -72,7 +74,7 @@ class Task(models.Model):
         on_delete=models.CASCADE,
         related_name="tasks",
     )
-    title = models.CharField(max_length=255)
+    title = models.CharField(max_length=200)
     description = models.TextField(blank=True, default="")
     status = models.CharField(
         max_length=20,
@@ -101,6 +103,9 @@ class Task(models.Model):
         indexes = [
             models.Index(fields=["project", "status"]),
             models.Index(fields=["assignee"]),
+            GinIndex(
+                SearchVector("title", "description", config="english"), name="task_search_gin_idx",
+    ),
         ]
 
     def __str__(self) -> str:
